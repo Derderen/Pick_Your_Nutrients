@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pick Your Nutrients!</title>
+    <link rel="stylesheet" href="output.css">
+</head>
+<body class="bg-amber-50 h-screen flex items-center justify-center">
+
+    <div id="input-screen" 
+        class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-8 m-5 border-green-400 text-center">
+        <p class="text-[30px] text-black font-bold">Pick Your Nutrients</p>
+        <p class="text-gray-400 mb-5">Input your information to set your nutrients goals!</p>
+
+        <div class="flex gap-4 flex-col text-left">
+            <div class="flex flex-col gap-2">
+                <label class="font-semibold">Gender</label>
+                <select class="bg-gray-100 rounded-[10px] p-2" id="gender-input">
+                    <option value="man">Man</option>
+                    <option value="woman">Woman</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label class="font-semibold">Age</label>
+                <input type="number" placeholder="Example : 19" id="age-input" class="bg-gray-100 p-2 rounded-[10px]">
+            </div>
+
+            <div class="flex gap-2">
+                <div class="flex flex-col gap-2 w-1/2">
+                    <label class="font-semibold">Height (cm)</label>
+                    <input type="number" placeholder="187" id="height-input" class="w-full bg-gray-100 p-2 rounded-[10px]">
+                </div>
+               <div class="flex flex-col gap-2 w-1/2">
+                    <label class="font-semibold">Weight (kg)</label>
+                    <input type="number" placeholder="70" id="weight-input" class="w-full bg-gray-100 p-2 rounded-[10px]">
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label class="font-semibold">Activity Intensity</label>
+                <select class="bg-gray-100 rounded-[10px] p-2" id="activity-input">
+                    <option value="light">Light Activity</option>
+                    <option value="moderate">Moderate Activity</option>
+                    <option value="heavy">Heavy Activity</option>
+                </select>
+            </div>
+        </div>
+        
+        <button onclick="startCount()"
+            class="mt-8 w-full bg-green-400 hover:bg-green-800 text-white font-bold py-3 rounded-xl shadow-md transition-transform hover:scale-105">
+            Start Game
+        </button>
+    </div>
+
+        <div id="game-screen" class="hidden w-full h-full max-w-6xl p-6 flex flex-col gap-6">
+
+        <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm">
+            <h2 class="text-2xl font-bold">Fill Your Nutrients!</span></h2>
+
+            <button id="btn-lanjut" onclick="lanjutFase()"
+                class="bg-green-500 hover:scale-105  text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                Finish ➔
+            </button>
+        </div>
+
+        <div class="flex gap-6 h-full pb-4">
+
+            <div class="w-1/3 bg-white rounded-2xl shadow-sm p-4 flex flex-col border border-slate-200">
+                <h3 class="font-bold text-lg mb-4 text-slate-700">Menu</h3>
+
+                <div id="area-menu" class="grid grid-cols-2 gap-3 overflow-y-auto">
+                    
+                </div>
+
+            </div>
+
+            <div
+                class="w-1/3 bg-white rounded-2xl shadow-sm p-4 flex flex-col border border-slate-200 items-center justify-center">
+                <div id="isi-tray"
+                    class="w-full h-auto bg-slate-100 rounded-[50px] border-8 border-slate-200 flex flex-wrap items-center justify-center p-4 gap-2">
+
+                    <p class="text-slate-400 text-sm font-medium text-center">Food</p>
+                </div>
+            </div>
+
+            <div class="w-1/3 bg-white rounded-2xl shadow-sm p-4 flex flex-col border border-slate-200">
+                <h3 class="font-bold text-lg mb-4 text-slate-700">Macros Status</h3>
+
+                <div class="flex flex-col gap-5">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-semibold">Calories</span>
+                            <span id="text-calories-target" class="text-sm font-bold ">0 / 2000 kcal</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-semibold">Protein</span>
+                            <span id="text-protein-target" class="text-sm font-bold ">0 / 60 g</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-semibold">Carbs</span>
+                            <span id="text-carbs-target" class="text-sm font-bold ">0 / 500 g</span>
+                        </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    <div id="feedback-screen" 
+        class="hidden bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-8 m-5 text-center flex-col items-center">
+
+        <p id="feedback-title" class="text-[30px] font-bold mb-2"></p>
+        <p id="feedback-message" class="text-gray-500 mb-6 text-sm"></p>
+
+        <div class="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 text-left flex flex-col gap-3 mb-6">
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-semibold text-slate-700">Kalori</span>
+                <span id="hasil-kalori" class="font-bold ">0 / 0 kcal</span>
+            </div>
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-semibold text-slate-700">Protein</span>
+                <span id="hasil-protein" class="font-bold ">0 / 0 g</span>
+            </div>
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-semibold text-slate-700">Carbs</span>
+                <span id="hasil-karbo" class="font-bold ">0 / 0 g</span>
+            </div>
+
+        <button onclick="location.reload()"
+            class="w-full bg-green-400 hover:bg-green-600 text-white font-bold py-3 rounded-xl shadow-md transition-transform hover:scale-105">
+            Coba Lagi
+        </button>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
