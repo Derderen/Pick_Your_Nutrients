@@ -1,113 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pick Your Nutrients!</title>
-    <link rel="stylesheet" href="output.css">
+    <title>Pick Your Nutrients</title> 
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-amber-50 h-screen flex items-center justify-center">
 
-    <div id="input-screen" 
-        class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-8 m-5 border-green-400 text-center">
-        <p class="text-[30px] text-black font-bold">Pick Your Nutrients</p>
-        <p class="text-gray-400 mb-5">Input your information to set your nutrients goals!</p>
+<body class="bg-amber-50 h-screen text-slate-800 flex items-center justify-center">
 
-        <div class="flex gap-4 flex-col text-left">
-            <div class="flex flex-col gap-2">
-                <label class="font-semibold">Gender</label>
-                <select class="bg-gray-100 rounded-[10px] p-2" id="gender-input">
-                    <option value="man">Man</option>
-                    <option value="woman">Woman</option>
+    <div id="screen-input"
+        class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-8 m-5 border-orange-400 text-center">
+        <h1 class="text-3xl font-bold mb-2 text-orange-500">Mulai Permainan!</h1>
+        <p class="text-slate-500 mb-6 text-sm">Masukkan data dirimu untuk menentukan target nutrisi harian.</p>
+
+        <div class="flex flex-col gap-4 text-left">
+            <div>
+                <label class="font-semibold text-sm">Gender</label>
+                <select id="input-gender"
+                    class="w-full mt-1 p-3 bg-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-orange-400">
+                    <option value="pria">Laki-laki</option>
+                    <option value="wanita">Perempuan</option>
                 </select>
             </div>
 
-            <div class="flex flex-col gap-2">
-                <label class="font-semibold">Age</label>
-                <input type="number" placeholder="Example : 19" id="age-input" class="bg-gray-100 p-2 rounded-[10px]">
+            <div>
+                <label class="font-semibold text-sm">Umur (tahun)</label>
+                <input type="number" id="input-umur" placeholder="Contoh: 20"
+                    class="w-full mt-1 p-3 bg-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-orange-400">
             </div>
 
-            <div class="flex gap-2">
-                <div class="flex flex-col gap-2 w-1/2">
-                    <label class="font-semibold">Height (cm)</label>
-                    <input type="number" placeholder="187" id="height-input" class="w-full bg-gray-100 p-2 rounded-[10px]">
+            <div class="flex gap-4">
+                <div class="w-1/2">
+                    <label class="font-semibold text-sm">Tinggi (cm)</label>
+                    <input type="number" id="input-tinggi" placeholder="170"
+                        class="w-full mt-1 p-3 bg-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-orange-400">
                 </div>
-               <div class="flex flex-col gap-2 w-1/2">
-                    <label class="font-semibold">Weight (kg)</label>
-                    <input type="number" placeholder="70" id="weight-input" class="w-full bg-gray-100 p-2 rounded-[10px]">
+                <div class="w-1/2">
+                    <label class="font-semibold text-sm">Berat (kg)</label>
+                    <input type="number" id="input-berat" placeholder="65"
+                        class="w-full mt-1 p-3 bg-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-orange-400">
                 </div>
             </div>
 
-            <div class="flex flex-col gap-2">
-                <label class="font-semibold">Activity Intensity</label>
-                <select class="bg-gray-100 rounded-[10px] p-2" id="activity-input">
+            <div>
+                <label class="font-semibold text-sm">Activity Intensity</label>
+                <select id="input_activity"
+                    class="w-full mt-1 p-3 bg-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-orange-400">
                     <option value="light">Light Activity</option>
                     <option value="moderate">Moderate Activity</option>
                     <option value="heavy">Heavy Activity</option>
                 </select>
             </div>
         </div>
-        
-        <button onclick="startCount()"
-            class="mt-8 w-full bg-green-400 hover:bg-green-800 text-white font-bold py-3 rounded-xl shadow-md transition-transform hover:scale-105">
-            Start Game
+
+        <button onclick="mulaiHitung()"
+            class="mt-8 w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow-md transition-transform hover:scale-105">
+            Mulai Hitung
         </button>
     </div>
 
-        <div id="game-screen" class="hidden w-full h-full max-w-6xl p-6 flex flex-col gap-6">
 
-        <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm">
-            <h2 class="text-2xl font-bold">Fill Your Nutrients!</span></h2>
+    <div id="screen-game" class="hidden w-full h-full max-w-6xl p-6 flex flex-col gap-6">
+
+        <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border-b-4 border-blue-400">
+            <h2 class="text-2xl font-bold text-blue-600">Waktu: <span id="label-waktu">Sarapan</span></h2>
 
             <button id="btn-lanjut" onclick="lanjutFase()"
-                class="bg-green-500 hover:scale-105  text-white font-bold py-2 px-6 rounded-lg transition-colors">
-                Finish ➔
+                class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                Selesai Makan ➔
             </button>
         </div>
 
         <div class="flex gap-6 h-full pb-4">
 
             <div class="w-1/3 bg-white rounded-2xl shadow-sm p-4 flex flex-col border border-slate-200">
-                <h3 class="font-bold text-lg mb-4 text-slate-700">Menu</h3>
+                <h3 class="font-bold text-lg mb-4 text-slate-700">Pilihan Menu</h3>
 
                 <div id="area-menu" class="grid grid-cols-2 gap-3 overflow-y-auto">
-                    
+
                 </div>
 
             </div>
 
             <div
                 class="w-1/3 bg-white rounded-2xl shadow-sm p-4 flex flex-col border border-slate-200 items-center justify-center">
-                <div id="isi-tray"
-                    class="w-full h-auto bg-slate-100 rounded-[50px] border-8 border-slate-200 flex flex-wrap items-center justify-center p-4 gap-2">
 
-                    <p class="text-slate-400 text-sm font-medium text-center">Food</p>
+                <div id="isi-tray"
+                    class="w-48 h-48 bg-slate-100 rounded-[50px] border-8 border-slate-200 flex flex-wrap items-center justify-center p-4 gap-2">
+                    <p class="text-slate-400 text-sm font-medium text-center">Belum ada makanan</p>
                 </div>
             </div>
 
             <div class="w-1/3 bg-white rounded-2xl shadow-sm p-4 flex flex-col border border-slate-200">
-                <h3 class="font-bold text-lg mb-4 text-slate-700">Macros Status</h3>
+                <h3 class="font-bold text-lg mb-4 text-slate-700">Status Nutrisi</h3>
 
                 <div class="flex flex-col gap-5">
                     <div>
                         <div class="flex justify-between mb-1">
-                            <span class="text-sm font-semibold">Calories</span>
-                            <span id="text-calories-target" class="text-sm font-bold ">0 / 2000 kcal</span>
+                            <span class="text-sm font-semibold">Kalori</span>
+                            <span id="text-target-kalori" class="text-sm font-bold text-orange-500">0 / 2000 kcal</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3">
+                            <div id="bar-kalori" class="bg-orange-500 h-3 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex justify-between mb-1">
                             <span class="text-sm font-semibold">Protein</span>
-                            <span id="text-protein-target" class="text-sm font-bold ">0 / 60 g</span>
+                            <span id="text-target-protein" class="text-sm font-bold text-red-500">0 / 60 g</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3">
+                            <div id="bar-protein" class="bg-red-500 h-3 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex justify-between mb-1">
                             <span class="text-sm font-semibold">Carbs</span>
-                            <span id="text-carbs-target" class="text-sm font-bold ">0 / 500 g</span>
+                            <span id="text-target-carbs" class="text-sm font-bold text-red-500">0 / 500 g</span>
                         </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3">
+                            <div id="bar-carbs" class="bg-red-500 h-3 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
 
@@ -115,33 +131,58 @@
             </div>
 
         </div>
+    </div>
 
-    <div id="feedback-screen" 
-        class="hidden bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-8 m-5 text-center flex-col items-center">
+    <div id="screen-feedback"
+        class="hidden bg-white p-8 rounded-2xl shadow-xl w-full max-w-lg border-t-8 border-green-500 flex-col gap-4 text-center mx-auto">
 
-        <p id="feedback-title" class="text-[30px] font-bold mb-2"></p>
-        <p id="feedback-message" class="text-gray-500 mb-6 text-sm"></p>
+        <h1 id="feedback-title" class="text-3xl font-bold text-green-600">Evaluasi Harian</h1>
+        <p id="feedback-message" class="text-slate-600 text-sm mt-2">Pesan evaluasi akan muncul di sini.</p>
 
-        <div class="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 text-left flex flex-col gap-3 mb-6">
-            <div class="flex justify-between border-b pb-2">
-                <span class="font-semibold text-slate-700">Kalori</span>
-                <span id="hasil-kalori" class="font-bold ">0 / 0 kcal</span>
+        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 mt-4 flex flex-col gap-3 text-left">
+            <h3 class="font-bold text-slate-700 border-b pb-2">Ringkasan Nutrisi Hari Ini</h3>
+
+            <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-slate-500">Target Kalori:</span>
+                <span id="summary-target-kalori" class="font-bold text-slate-800">0 kcal</span>
             </div>
-            <div class="flex justify-between border-b pb-2">
-                <span class="font-semibold text-slate-700">Protein</span>
-                <span id="hasil-protein" class="font-bold ">0 / 0 g</span>
-            </div>
-            <div class="flex justify-between border-b pb-2">
-                <span class="font-semibold text-slate-700">Carbs</span>
-                <span id="hasil-karbo" class="font-bold ">0 / 0 g</span>
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-medium text-slate-500">Kalori Terkumpul:</span>
+                <span id="summary-actual-kalori" class="font-bold text-slate-800">0 kcal</span>
             </div>
 
-        <button onclick="location.reload()"
-            class="w-full bg-green-400 hover:bg-green-600 text-white font-bold py-3 rounded-xl shadow-md transition-transform hover:scale-105">
-            Coba Lagi
+            <hr class="border-slate-200">
+
+            <div class="flex justify-between items-center mt-2">
+                <span class="text-sm font-medium text-slate-500">Target Protein:</span>
+                <span id="summary-target-protein" class="font-bold text-slate-800">0 g</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-slate-500">Protein Terkumpul:</span>
+                <span id="summary-actual-protein" class="font-bold text-slate-800">0 g</span>
+            </div>
+
+            <hr class="border-slate-200">
+
+            <div class="flex justify-between items-center mt-2">
+                <span class="text-sm font-medium text-slate-500">Target Carbs:</span>
+                <span id="summary-target-carbs" class="font-bold text-slate-800">0 g</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-slate-500">Carbs Terkumpul:</span>
+                <span id="summary-actual-carbs" class="font-bold text-slate-800">0 g</span>
+            </div>
+        </div>
+
+
+        <button onclick="resetGame()"
+            class="mt-6 w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl shadow-md transition-transform hover:scale-105">
+            Main Lagi ↺
         </button>
     </div>
 
-<script src="script.js"></script>
+    <script src="js/script.js"></script>
+
 </body>
+
 </html>
