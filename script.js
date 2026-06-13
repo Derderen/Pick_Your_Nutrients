@@ -1,199 +1,321 @@
-let caloriesTarget = 0;
-let proteinTarget = 0;
-let carbsTarget = 0;
-let caloriesFilled = 0;
-let proteinFilled = 0;
-let carbsFilled = 0;
-let trayList = []; 
+let targetKalori = 0;
+let targetProtein = 0;
+let targetCarbs = 0;
+let kaloriTerkumpul = 0;
+let proteinTerkumpul = 0;
+let carbsTerkumpul = 0;
+let daftarTray = []; 
+let faseSaatIni = "sarapan"; 
 
-const foodDatabase = [
-    { id: 1, nama: "Bubur Ayam", emoji: "🥣", calories: 250, carbs: 35, protein: 15},
-    { id: 2, nama: "Nasi Uduk", emoji: "🍙", calories: 400, carbs: 50, protein: 10},
-    { id: 3, nama: "Lontong Sayur", emoji: "🍲", calories: 320, carbs: 40, protein: 10},
-    { id: 4, nama: "Telur Asin", emoji: "🥚", calories: 130, carbs: 1, protein: 13},
-    { id: 5, nama: "Roti Bakar", emoji: "🍞", calories: 200, carbs: 30, protein: 5},
-    { id: 6, nama: "Pisang Goreng", emoji: "🍌", calories: 140, carbs: 20, protein: 1},
-    { id: 7, nama: "Teh Manis Hangat", emoji: "🍵", calories: 50, carbs: 12, protein: 0},
-    { id: 8, nama: "Kopi Hitam", emoji: "☕", calories: 5, carbs: 1, protein: 0}
-]
+const databaseMakanan = [
+  { id: 1, nama: "Bubur Ayam", emoji: "🥣", kalori: 250, carbs: 35, protein: 15, waktu: "sarapan", foto:"img/bubur.jpg" },
+  { id: 2, nama: "Nasi Uduk", emoji: "🍙", kalori: 400, carbs: 50, protein: 10, waktu: "sarapan", foto:"img/nasiuduk.jpg" },
+  { id: 3, nama: "Lontong Sayur", emoji: "🍲", kalori: 320, carbs: 40, protein: 10, waktu: "sarapan", foto:"img/lontongsayur.jpg" },
+  { id: 4, nama: "Telur Asin", emoji: "🥚", kalori: 130, carbs: 1, protein: 13, waktu: "sarapan", foto:"img/telurasin.jpg" },
+  { id: 5, nama: "Roti Bakar", emoji: "🍞", kalori: 200, carbs: 30, protein: 5, waktu: "sarapan", foto:"img/rotibakar.jpg" },
+  { id: 6, nama: "Pisang Goreng", emoji: "🍌", kalori: 140, carbs: 20, protein: 1, waktu: "sarapan", foto:"img/pisanggoreng.jpg" },
+  { id: 7, nama: "Teh Manis Hangat", emoji: "🍵", kalori: 50, carbs: 12, protein: 0, waktu: "sarapan", foto:"img/tehmanis.jpg" },
+  { id: 8, nama: "Kopi Hitam", emoji: "☕", kalori: 5, carbs: 1, protein: 0, waktu: "sarapan", foto:"img/kopihitam.jpg" },
 
-function startCount() {
-    const gender = document.getElementById("gender-input").value;
-    const activity = document.getElementById("activity-input").value;
-    const age = parseInt(document.getElementById("age-input").value);
-    const height = parseFloat(document.getElementById("height-input").value);
-    const weight = parseFloat(document.getElementById("weight-input").value);
+  { id: 9, nama: "Nasi Padang (Rendang)", emoji: "🍛", kalori: 550, carbs: 50, protein: 25, waktu: "siang", foto:"img/nasipadang.jpg"  },
+  { id: 10, nama: "Ayam Geprek", emoji: "🍗", kalori: 450, carbs: 25, protein: 30, waktu: "siang", foto:"img/ayamgeprek.jpg"  },
+  { id: 11, nama: "Gado-Gado", emoji: "🥗", kalori: 250, carbs: 30, protein: 12, waktu: "siang", foto:"img/gadogado.jpg"  },
+  { id: 12, nama: "Soto Ayam", emoji: "🥣", kalori: 200, carbs: 20, protein: 15, waktu: "siang", foto:"img/sotoayam.jpg"  },
+  { id: 13, nama: "Sate Ayam", emoji: "🍢", kalori: 300, carbs: 15, protein: 25, waktu: "siang", foto:"img/sateayam.jpg"  },
+  { id: 14, nama: "Nasi Putih", emoji: "🍚", kalori: 204, carbs: 45, protein: 4, waktu: "siang", foto:"img/nasiputih.jpg"  },
+  { id: 15, nama: "Es Jeruk", emoji: "🥤", kalori: 80, carbs: 20, protein: 1, waktu: "siang", foto:"img/esjeruk.jpg"  },
+  { id: 16, nama: "Es Teh Manis", emoji: "🍹", kalori: 60, carbs: 15, protein: 0, waktu: "siang", foto:"img/esteh.jpg"  },
 
-    if (!age || !height || !weight) {
-        alert("Please fill up your information!");
-        return; 
-    }
+  { id: 17, nama: "Pecel Lele", emoji: "🐟", kalori: 350, carbs: 10, protein: 20, waktu: "malam", foto:"img/pecellele.jpg"  },
+  { id: 18, nama: "Nasi Goreng Gila", emoji: "🥘", kalori: 450, carbs: 45, protein: 18, waktu: "malam", foto:"img/nasgor.jpg"  },
+  { id: 19, nama: "Sate Kambing", emoji: "🍢", kalori: 350, carbs: 10, protein: 28, waktu: "malam", foto:"img/satekambing.jpg"  },
+  { id: 20, nama: "Bakso", emoji: "🍲", kalori: 280, carbs: 25, protein: 18, waktu: "malam", foto:"img/bakso.jpg"  },
+  { id: 21, nama: "Capcay Seafood", emoji: "🥗", kalori: 180, carbs: 15, protein: 10, waktu: "malam", foto:"img/capcay.jpg"  },
+  { id: 22, nama: "Martabak Telur", emoji: "🥞", kalori: 350, carbs: 30, protein: 12, waktu: "malam", foto:"img/martabak.jpg"  },
+  { id: 23, nama: "Susu Jahe", emoji: "🥛", kalori: 120, carbs: 18, protein: 4, waktu: "malam", foto:"img/susujahe.jpg"  },
+  { id: 24, nama: "Air Mineral", emoji: "💧", kalori: 0, carbs: 0, protein: 0, waktu: "malam", foto:"img/airputih.jpg"  }
+];
 
-let bmr = 0;
-    if (gender == "man") {
-        bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
-    } else {
-        bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
-    }
 
-    // 1. Tampung dulu target harian ke variabel sementara
-    let dailyCalories = 0;
-    let dailyProtein = 0;
-    let dailyCarbs = 0;
+function mulaiHitung() {
+  const gender = document.getElementById("input-gender").value;
+  const activity = document.getElementById("input_activity").value;
+  const umur = parseInt(document.getElementById("input-umur").value);
+  const tinggi = parseFloat(document.getElementById("input-tinggi").value);
+  const berat = parseFloat(document.getElementById("input-berat").value);
 
-    if (activity == "light") {
-        dailyCalories = bmr * 1.3;
-        dailyProtein = weight * 1.2;
-        dailyCarbs = weight * 3;
-    } else if (activity == "moderate") {
-        dailyCalories = bmr * 1.5;
-        dailyProtein = weight * 1.5;
-        dailyCarbs = weight * 5;
-    } else if (activity == "heavy") {
-        dailyCalories = bmr * 1.7;
-        dailyProtein = weight * 2;
-        dailyCarbs = weight * 7;
-    }
+  if (!umur || !tinggi || !berat) {
+    alert("Tolong isi semua data umur, tinggi, dan berat badan ya!");
+    return; 
+  }
 
-    // 2. Tentukan persentase sarapan (misal 30% dari total harian)
-    const breakfastRatio = 0.30; 
+  let bmr = 0;
+  if (gender == "pria") {
+    bmr = (10 * berat) + (6.25 * tinggi) - (5 * umur) + 5;
+  } else {
+    bmr = (10 * berat) + (6.25 * tinggi) - (5 * umur) - 161;
+  }
 
-    // 3. Kalikan target harian dengan rasio sarapan dan bulatkan hasilnya
-    caloriesTarget = Math.round(dailyCalories);
-    proteinTarget = Math.round(dailyProtein);
-    carbsTarget = Math.round(dailyCarbs);
+  if (activity == "light") {
+    targetKalori = Math.round(bmr * 1.3);
+    targetProtein = Math.round(berat * 1.2);
+    targetCarbs = Math.round(berat * 3);
+  } else if (activity == "moderate") {
+    targetKalori = Math.round(bmr * 1.5);
+    targetProtein = Math.round(berat * 1.5);
+    targetCarbs = Math.round(berat * 5);
+  } else if (activity == "heavy") {
+    targetKalori = Math.round(bmr * 1.7);
+    targetProtein = Math.round(berat * 2);
+    targetCarbs = Math.round(berat * 7);
+  }
 
-    document.getElementById("input-screen").classList.add("hidden");
-    document.getElementById("game-screen").classList.remove("hidden");
-    document.getElementById("game-screen").classList.add("flex");
+  document.getElementById("screen-input").classList.add("hidden");
+  document.getElementById("screen-game").classList.remove("hidden");
+  document.getElementById("screen-game").classList.add("flex");
 
-    updateTracker();
+  updateTracker();
+  renderMenu();
+  simpanData();
+}
+
+function lanjutFase() {
+  simpanData();
+  if (faseSaatIni === "sarapan") {
+    faseSaatIni = "siang";
+    document.getElementById("label-waktu").innerText = "Makan Siang";
+    
+    daftarTray = [];
+    renderTray();
     renderMenu();
+    
+  } else if (faseSaatIni === "siang") {
+    faseSaatIni = "malam";
+    document.getElementById("label-waktu").innerText = "Makan Malam";
+    document.getElementById("btn-lanjut").innerText = "Selesai Hari Ini ✓";
+    
+    daftarTray = [];
+    renderTray();
+    renderMenu();
+    
+  } else if (faseSaatIni === "malam") {
+    tampilkanFeedback();
+  }
 }
 
-function renderMenu() {
-    const areaMenu = document.getElementById("area-menu");
-    areaMenu.innerHTML = "";
+function resetGame() {
+  localStorage.removeItem('saveDataNutriQuest');
+  kaloriTerkumpul = 0;
+  proteinTerkumpul = 0;
+  carbsTerkumpul = 0;
+  daftarTray = [];
+  faseSaatIni = "sarapan";
 
-    const menuTersedia = foodDatabase;
+  document.getElementById("label-waktu").innerText = "Sarapan";
+  document.getElementById("btn-lanjut").innerText = "Selesai Makan ➔";
 
-    menuTersedia.forEach((makanan) => {
-        const tombolHTML = `
-        <button onclick="pilihMakanan(${makanan.id})" class=" bg-slate-50 hover:bg-green-50 p-3 rounded-xl border-2 border-slate-200 hover:border-green-400 transition-all flex flex-col items-center">
-            <span class="text-sm font-semibold">${makanan.nama}</span>
-            <span class="text-xs text-slate-500 mt-1">${makanan.calories} kcal</span>
-            <span class="text-xs text-slate-500 mt-1">Protein: ${makanan.protein} g</span>
-            <span class="text-xs text-slate-500 mt-1">Carbs: ${makanan.carbs} g</span>
-        </button>
-        `;
-        areaMenu.innerHTML += tombolHTML;
-    });
+  const barKaloriEl = document.getElementById("bar-kalori");
+  barKaloriEl.style.width = "0%";
+  barKaloriEl.classList.remove("bg-red-700");
+  barKaloriEl.classList.add("bg-orange-500");
+  document.getElementById("bar-protein").style.width = "0%";
+  document.getElementById("bar-carbs").style.width = "0%";
+
+  document.getElementById("screen-feedback").classList.add("hidden");
+  document.getElementById("screen-feedback").classList.remove("flex");
+  document.getElementById("screen-input").classList.remove("hidden");
 }
 
-function renderTray() {
-    const tray = document.getElementById("isi-tray");
-    tray.innerHTML = ""; 
-
-    if (trayList.length === 0) {
-        tray.innerHTML = '<p class="text-slate-400 text-sm font-medium text-center">Food</p>';
-        return;
-    }
-
-    trayList.forEach((makanan, index) => {
-        const itemHTML = `
-        <div onclick="batalMakanan(${index})" class="cursor-pointer hover:scale-110 hover:opacity-50 transition-all text-4xl" title="Batal pilih ${makanan.nama}">
-            ${makanan.emoji}
-        </div>
-        `;
-        tray.innerHTML += itemHTML;
-    });
-}
 
 function pilihMakanan(idMakanan) {
-    // PERBAIKAN: Menggunakan foodDatabase bukan databaseMakanan
-    const makananPilihan = foodDatabase.find((m) => m.id === idMakanan);
+  const makananPilihan = databaseMakanan.find((m) => m.id === idMakanan);
 
-    if (makananPilihan) {
-        trayList.push(makananPilihan);
-        caloriesFilled += makananPilihan.calories;
-        proteinFilled += makananPilihan.protein;
-        carbsFilled += makananPilihan.carbs; 
-
-        renderTray();
-        updateTracker();
-    }
-}
-
-function batalMakanan(indexArray) {
-    const makananYangDihapus = trayList[indexArray];
-
-    caloriesFilled -= makananYangDihapus.calories;
-    proteinFilled -= makananYangDihapus.protein;
-    carbsFilled -= makananYangDihapus.carbs; 
-
-    trayList.splice(indexArray, 1);
+  if (makananPilihan) {
+    daftarTray.push(makananPilihan);
+    kaloriTerkumpul += makananPilihan.kalori;
+    proteinTerkumpul += makananPilihan.protein;
+    carbsTerkumpul += makananPilihan.carbs;
 
     renderTray();
     updateTracker();
-    // PERBAIKAN: simpanData() dihapus karena belum didefinisikan
+    simpanData();
+  }
+}
+
+function batalMakanan(indexArray) {
+  const makananYangDihapus = daftarTray[indexArray];
+
+  kaloriTerkumpul -= makananYangDihapus.kalori;
+  proteinTerkumpul -= makananYangDihapus.protein;
+  carbsTerkumpul -= makananYangDihapus.carbs;
+
+  daftarTray.splice(indexArray, 1);
+
+  renderTray();
+  updateTracker();
+  simpanData();
+}
+
+
+function renderMenu() {
+  const areaMenu = document.getElementById("area-menu");
+  areaMenu.innerHTML = "";
+
+  const menuTersedia = databaseMakanan.filter((makanan) => makanan.waktu === faseSaatIni);
+
+  menuTersedia.forEach((makanan) => {
+    const tombolHTML = `
+      <button onclick="pilihMakanan(${makanan.id})" class="bg-slate-50 hover:bg-orange-50 p-3 rounded-xl border-2 border-slate-200 hover:border-orange-400 transition-all flex flex-col items-center">
+        <img src="${makanan.foto}" alt="${makanan.nama}" class="w-16 h-16 object-cover rounded-2xl mb-2 shadow-sm border-2 border-white">
+        <span class="text-sm font-semibold">${makanan.nama}</span>
+        <span class="text-xs text-slate-500 mt-1">${makanan.kalori} kcal</span>
+        <span class="text-xs text-slate-500 mt-1">Protein: ${makanan.protein} g</span>
+        <span class="text-xs text-slate-500 mt-1">Carbs: ${makanan.carbs} g</span>
+      </button>
+    `;
+    areaMenu.innerHTML += tombolHTML;
+  });
+}
+
+function renderTray() {
+  const tray = document.getElementById("isi-tray");
+  tray.innerHTML = ""; 
+
+  if (daftarTray.length === 0) {
+    tray.innerHTML = '<p class="text-slate-400 text-sm font-medium text-center">Belum ada makanan</p>';
+    return;
+  }
+
+  daftarTray.forEach((makanan, index) => {
+    const itemHTML = `
+      <div onclick="batalMakanan(${index})" class="cursor-pointer hover:scale-110 hover:opacity-50 transition-all" title="Batal pilih ${makanan.nama}">
+        <img src="${makanan.foto}" alt="${makanan.nama}" class="w-12 h-12 object-cover rounded-2xl shadow-md border-2 border-white">
+      </div>
+    `;
+    tray.innerHTML += itemHTML;
+  });
 }
 
 function updateTracker() {
-    document.getElementById("text-calories-target").innerText = `${caloriesFilled} / ${caloriesTarget} kcal`;
-    document.getElementById("text-protein-target").innerText = `${proteinFilled} / ${proteinTarget} g`;
-    document.getElementById("text-carbs-target").innerText = `${carbsFilled} / ${carbsTarget} g`;
+  document.getElementById("text-target-kalori").innerText = `${kaloriTerkumpul} / ${targetKalori} kcal`;
+  document.getElementById("text-target-protein").innerText = `${proteinTerkumpul} / ${targetProtein} g`;
+  document.getElementById("text-target-carbs").innerText = `${carbsTerkumpul} / ${targetCarbs} g`;
+
+  let persenKalori = (kaloriTerkumpul / targetKalori) * 100;
+  let persenProtein = (proteinTerkumpul / targetProtein) * 100;
+  let persenCarbs = (carbsTerkumpul / targetCarbs) * 100;
+
+  if (persenKalori > 100) persenKalori = 100;
+  if (persenProtein > 100) persenProtein = 100;
+  if (persenCarbs > 100) persenCarbs = 100;
+
+  const barKaloriEl = document.getElementById("bar-kalori");
+  barKaloriEl.style.width = persenKalori + "%";
+  document.getElementById("bar-protein").style.width = persenProtein + "%";
+  document.getElementById("bar-carbs").style.width = persenCarbs + "%";
+
+  if (kaloriTerkumpul > targetKalori) {
+    barKaloriEl.classList.remove("bg-orange-500");
+    barKaloriEl.classList.add("bg-red-700"); 
+  } else {
+    barKaloriEl.classList.remove("bg-red-700");
+    barKaloriEl.classList.add("bg-orange-500"); 
+  }
 }
 
-// FUNGSI BARU: Langsung ke feedback screen untuk presentasi (hanya 1 fase)
-function lanjutFase() {
-    // 1. Sembunyikan layar game
-    document.getElementById("game-screen").classList.add("hidden");
-    document.getElementById("game-screen").classList.remove("flex");
 
-    // 2. Tampilkan layar feedback
-    const screenFb = document.getElementById("feedback-screen");
-    screenFb.classList.remove("hidden");
-    screenFb.classList.add("flex");
+function tampilkanFeedback() {
+  document.getElementById("screen-game").classList.add("hidden");
+  document.getElementById("screen-game").classList.remove("flex");
 
-    // 3. Logika Toleransi (10%)
-    const batasToleransi = caloriesTarget * 0.1;
-    const selisihKalori = caloriesFilled - caloriesTarget;
+  const screenFb = document.getElementById("screen-feedback");
+  screenFb.classList.remove("hidden");
+  screenFb.classList.add("flex");
 
-    let judul = "";
-    let pesan = "";
-    let warnaTeks = "";
-    let warnaBorder = "";
+  const batasToleransi = targetKalori * 0.1;
+  const selisihKalori = kaloriTerkumpul - targetKalori;
 
-    // Pengecekan Kondisi
-    if (selisihKalori > batasToleransi) {
-        judul = "Kalori Berlebih! ⚠️";
+  let judul = "";
+  let pesan = "";
+  let warnaTema = "";
 
-        warnaTeks = "text-red-600";
-        warnaBorder = "border-red-500";
-    } else if (selisihKalori < -batasToleransi) {
-        judul = "Kurang Makan! 📉";
+  if (selisihKalori > batasToleransi) {
+    judul = "Kalori Berlebih! ⚠️";
+    pesan = "Kamu mengonsumsi terlalu banyak kalori hari ini. Jika dibiarkan berhari-hari, ini bisa memicu penumpukan lemak berlebih.";
+    warnaTema = "red";
+  } else if (selisihKalori < -batasToleransi) {
+    judul = "Kurang Makan! 📉";
+    pesan = "Asupan kalorimu di bawah target BMR. Tubuhmu kekurangan energi, ini bisa membuatmu lemas dan kehilangan massa otot.";
+    warnaTema = "orange";
+  } else {
+    judul = "Sempurna! 🎯";
+    pesan = "Luar biasa! Asupan nutrisimu hari ini sangat seimbang. Pertahankan pola makan seperti ini untuk kesehatan optimal.";
+    warnaTema = "green";
+  }
 
-        warnaTeks = "text-orange-500";
-        warnaBorder = "border-orange-400";
-    } else {
-        judul = "Sempurna! 🎯";
+  const titleFb = document.getElementById("feedback-title");
+  titleFb.innerText = judul;
+  titleFb.className = `text-3xl font-bold text-${warnaTema}-600`;
 
-        warnaTeks = "text-green-600";
-        warnaBorder = "border-green-500";
+  screenFb.className = `bg-white p-8 rounded-2xl shadow-xl w-full max-w-lg border-t-8 border-${warnaTema}-500 flex-col gap-4 text-center mx-auto flex`;
+  document.getElementById("feedback-message").innerText = pesan;
+
+  document.getElementById("summary-target-kalori").innerText = `${targetKalori} kcal`;
+  document.getElementById("summary-actual-kalori").innerText = `${kaloriTerkumpul} kcal`;
+  
+  document.getElementById("summary-target-protein").innerText = `${targetProtein} g`;
+  document.getElementById("summary-actual-protein").innerText = `${proteinTerkumpul} g`;
+  
+  document.getElementById("summary-target-carbs").innerText = `${targetCarbs} g`;
+  document.getElementById("summary-actual-carbs").innerText = `${carbsTerkumpul} g`;
+}
+
+
+function simpanData() {
+  const dataGame = {
+    targetKalori: targetKalori,
+    targetProtein: targetProtein,
+    targetCarbs: targetCarbs,
+    kaloriTerkumpul: kaloriTerkumpul,
+    proteinTerkumpul: proteinTerkumpul,
+    carbsTerkumpul: carbsTerkumpul,
+    daftarTray: daftarTray,
+    faseSaatIni: faseSaatIni
+  };
+  localStorage.setItem('saveDataNutriQuest', JSON.stringify(dataGame));
+}
+
+function muatData() {
+  const dataTersimpan = localStorage.getItem('saveDataNutriQuest');
+  
+  if (dataTersimpan) {
+    const dataGame = JSON.parse(dataTersimpan);
+    
+    targetKalori = dataGame.targetKalori;
+    targetCarbs = dataGame.targetCarbs;
+    targetProtein = dataGame.targetProtein;
+    kaloriTerkumpul = dataGame.kaloriTerkumpul;
+    carbsTerkumpul = dataGame.carbsTerkumpul;
+    proteinTerkumpul = dataGame.proteinTerkumpul;
+    daftarTray = dataGame.daftarTray;
+    faseSaatIni = dataGame.faseSaatIni;
+
+    document.getElementById("screen-input").classList.add("hidden");
+    document.getElementById("screen-game").classList.remove("hidden");
+    document.getElementById("screen-game").classList.add("flex");
+
+    if (faseSaatIni === "sarapan") document.getElementById("label-waktu").innerText = "Sarapan";
+    if (faseSaatIni === "siang") document.getElementById("label-waktu").innerText = "Makan Siang";
+    if (faseSaatIni === "malam") {
+      document.getElementById("label-waktu").innerText = "Makan Malam";
+      document.getElementById("btn-lanjut").innerText = "Selesai Hari Ini ✓";
     }
 
-    // 4. Update Judul, Pesan, dan Warna
-    const titleFb = document.getElementById("feedback-title");
-    titleFb.innerText = judul;
-    titleFb.className = `text-[30px] font-bold mb-2 ${warnaTeks}`; // Assign kelas warna teks
-    
-    document.getElementById("feedback-message").innerText = pesan;
-    
-    // Setel ulang class layar feedback agar border atasnya menyesuaikan warna
-    screenFb.className = `bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-8 m-5 text-center flex-col items-center flex ${warnaBorder}`;
-
-    // 5. Masukkan data angka nutrisi
-    document.getElementById("hasil-kalori").innerText = `${caloriesFilled} / ${caloriesTarget} kcal`;
-    document.getElementById("hasil-protein").innerText = `${proteinFilled} / ${proteinTarget} g`;
-    document.getElementById("hasil-karbo").innerText = `${carbsFilled} / ${carbsTarget} g`;
+    renderMenu();
+    renderTray();
+    updateTracker();
+  }
 }
+
+// Inisialisasi Game
+muatData();
